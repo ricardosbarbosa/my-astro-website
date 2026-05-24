@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #10100f;
+  --color-paper: #fff8ee;
+  --color-accent: #ef6b35;
+  --color-brass: #d9a441;
+  --color-moss: #6f7f52;
+  --font-sans: "Manrope", sans-serif;
+  --font-display: "Archivo Black", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .grain {
+    background-image:
+      radial-gradient(circle at 20% 20%, rgb(239 107 53 / 0.16), transparent 28rem),
+      radial-gradient(circle at 85% 10%, rgb(217 164 65 / 0.14), transparent 24rem),
+      radial-gradient(circle at 70% 85%, rgb(111 127 82 / 0.22), transparent 28rem);
+  }
+}

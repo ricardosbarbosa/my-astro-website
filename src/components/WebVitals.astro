@@ -1,0 +1,89 @@
+<script is:inline>
+  (() => {
+    const endpoint = window.__WEB_VITALS_ENDPOINT__;
+    const vitals = {};
+
+    const report = (name, value, rating = "needs-review") => {
+      const metric = {
+        name,
+        value: Number(value.toFixed(2)),
+        rating,
+        path: window.location.pathname,
+        timestamp: Date.now(),
+      };
+
+      vitals[name] = metric;
+      window.dispatchEvent(new CustomEvent("web-vital", { detail: metric }));
+
+      if (endpoint) {
+        navigator.sendBeacon(endpoint, JSON.stringify(metric));
+      } else if (
+        ["localhost", "127.0.0.1"].includes(window.location.hostname)
+      ) {
+        console.debug("[web-vitals]", metric);
+      }
+    };
+
+    const rate = (name, value) => {
+      const thresholds = {
+        CLS: [0.1, 0.25],
+        FCP: [1800, 3000],
+        INP: [200, 500],
+        LCP: [2500, 4000],
+        TTFB: [800, 1800],
+      }[name];
+
+      if (!thresholds) return "needs-review";
+      if (value <= thresholds[0]) return "good";
+      if (value <= thresholds[1]) return "needs-improvement";
+      return "poor";
+    };
+
+    const observe = (type, callback, options = {}) => {
+      try {
+        if (!PerformanceObserver.supportedEntryTypes?.includes(type)) return;
+        new PerformanceObserver(callback).observe({
+          type,
+          buffered: true,
+          ...options,
+        });
+      } catch {
+        // Some browsers expose partial PerformanceObserver support.
+      }
+    };
+
+    observe("largest-contentful-paint", (entryList) => {
+      const entries = entryList.getEntries();
+      const lastEntry = entries[entries.length - 1];
+      if (!lastEntry) return;
+      report("LCP", lastEntry.startTime, rate("LCP", lastEntry.startTime));
+    });
+
+    let cls = 0;
+    observe("layout-shift", (entryList) => {
+      for (const entry of entryList.getEntries()) {
+        if (!entry.hadRecentInput) cls += entry.value;
+      }
+      report("CLS", cls, rate("CLS", cls));
+    });
+
+    observe(
+      "event",
+      (entryList) => {
+        const firstInput = entryList.getEntries()[0];
+        if (!firstInput) return;
+        report("INP", firstInput.duration, rate("INP", firstInput.duration));
+      },
+      { durationThreshold: 40 },
+    );
+
+    window.addEventListener("load", () => {
+      const nav = performance.getEntriesByType("navigation")[0];
+      const paint = performance.getEntriesByName("first-contentful-paint")[0];
+
+      if (nav)
+        report("TTFB", nav.responseStart, rate("TTFB", nav.responseStart));
+      if (paint) report("FCP", paint.startTime, rate("FCP", paint.startTime));
+    });
+  })();
+</script>

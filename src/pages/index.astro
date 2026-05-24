@@ -1,17 +1,361 @@
 ---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Like from "../components/Like";
+import Layout from "../layouts/Layout.astro";
+import {
+  certifications,
+  education,
+  experience,
+  experienceYears,
+  profile,
+  projects,
+  skills,
+} from "../data/resume";
 
+const featuredMetrics = [
+  [
+    "30%",
+    "fewer UI regressions through stronger component and TypeScript standards",
+  ],
+  ["35%", "faster renter dashboards across high-impact product flows"],
+  [
+    "20%",
+    "higher automated test reliability with CI-ready Playwright coverage",
+  ],
+];
+
+const allSkills = Object.values(skills).flat();
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.ricardobarbosa.me/#person",
+      name: profile.name,
+      jobTitle: profile.role,
+      email: `mailto:${profile.email}`,
+      url: "https://www.ricardobarbosa.me/",
+      sameAs: [profile.github, profile.linkedin],
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Joao Pessoa",
+        addressRegion: "Paraiba",
+        addressCountry: "BR",
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: education.school,
+      },
+      knowsAbout: allSkills,
+      description: profile.summary,
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.ricardobarbosa.me/#website",
+      url: "https://www.ricardobarbosa.me/",
+      name: `${profile.name} Portfolio`,
+      description: profile.summary,
+      publisher: {
+        "@id": "https://www.ricardobarbosa.me/#person",
+      },
+    },
+  ],
+};
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>My Astro Website</title>
-  </head>
-  <body>
-    <h1>My Astro Website</h1>
-  </body>
-</html>
+<Layout
+  title={`${profile.name} | ${profile.role}`}
+  description={profile.summary}
+  structuredData={structuredData}
+>
+  <div id="top" class="grain relative min-h-screen overflow-hidden">
+    <div
+      class="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] bg-size-[64px_64px] opacity-[0.08]"
+    >
+    </div>
+    <div
+      class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_center,transparent_0,rgba(16,16,15,0.86)_68%)]"
+    >
+    </div>
+
+    <Header />
+
+    <main class="relative z-10">
+      <section
+        class="mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-5 pb-20 pt-32 md:grid-cols-[1.12fr_0.88fr] md:px-8 lg:pt-28"
+      >
+        <div>
+          <p
+            class="mb-6 inline-flex rounded-full border border-accent/35 bg-accent/10 px-4 py-2 text-xs font-black uppercase tracking-[0.28em] text-accent"
+          >
+            Front-end focus · Full-stack reach
+          </p>
+          <h1
+            class="max-w-5xl font-display text-5xl font-black uppercase leading-[0.92] tracking-[-0.08em] text-paper sm:text-7xl lg:text-8xl"
+          >
+            Building fast interfaces that hold up at scale.
+          </h1>
+          <p class="mt-8 max-w-2xl text-lg leading-8 text-paper/70">
+            {profile.summary}
+          </p>
+
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a
+              href={`mailto:${profile.email}`}
+              class="rounded-full bg-paper px-6 py-3 text-sm font-black text-ink transition hover:-translate-y-0.5 hover:bg-accent"
+            >
+              Start a conversation
+            </a>
+            <a
+              href={profile.source}
+              target="_blank"
+              rel="noreferrer"
+              class="rounded-full border border-white/15 px-6 py-3 text-sm font-black text-paper transition hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+            >
+              Original CV
+            </a>
+            <Like client:load />
+          </div>
+        </div>
+
+        <aside class="relative">
+          <div
+            class="absolute -inset-8 -z-10 rounded-[3rem] bg-accent/10 blur-3xl"
+          >
+          </div>
+          <div
+            class="rounded-4xl border border-white/12 bg-paper/6 p-5 shadow-2xl backdrop-blur"
+          >
+            <div class="rounded-3xl border border-white/10 bg-ink/70 p-6">
+              <p
+                class="text-sm font-bold uppercase tracking-[0.22em] text-paper/45"
+              >
+                {profile.location}
+              </p>
+              <h2
+                class="mt-4 font-display text-4xl uppercase leading-none text-paper"
+              >
+                {profile.name}
+              </h2>
+              <p class="mt-3 text-accent">{profile.role}</p>
+              <div class="mt-8 grid gap-3">
+                {
+                  profile.highlights.map((highlight) => (
+                    <div class="rounded-2xl border border-white/10 bg-white/3 p-4 text-sm font-semibold leading-6 text-paper/75">
+                      {highlight}
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="border-y border-white/10 bg-paper text-ink">
+        <div
+          class="mx-auto grid max-w-7xl gap-4 px-5 py-8 md:grid-cols-3 md:px-8"
+        >
+          {
+            featuredMetrics.map(([value, label]) => (
+              <div class="rounded-3xl border border-ink/10 bg-ink/3 p-6">
+                <p class="font-display text-5xl uppercase tracking-[-0.08em]">
+                  {value}
+                </p>
+                <p class="mt-3 text-sm font-bold leading-6 text-ink/65">
+                  {label}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="experience" class="mx-auto max-w-7xl px-5 py-24 md:px-8">
+        <div class="mb-12 grid gap-6 md:grid-cols-[0.75fr_1.25fr]">
+          <p class="text-sm font-black uppercase tracking-[0.3em] text-accent">
+            Experience
+          </p>
+          <h2
+            class="font-display text-4xl uppercase leading-none tracking-[-0.06em] text-paper md:text-6xl"
+          >
+            Leadership across React, product delivery, and performance.
+          </h2>
+        </div>
+
+        <div class="grid gap-5">
+          {
+            experience.map((job, index) => (
+              <article class="group grid gap-6 rounded-4xl border border-white/10 bg-white/[0.035] p-6 transition hover:border-accent/50 hover:bg-white/6 md:grid-cols-[0.36fr_1fr] md:p-8">
+                <div>
+                  <p class="text-xs font-black uppercase tracking-[0.26em] text-paper/40">
+                    0{index + 1}
+                  </p>
+                  <h3 class="mt-4 text-2xl font-black text-paper">
+                    {job.role}
+                  </h3>
+                  <p class="mt-2 font-bold text-accent">{job.company}</p>
+                  <p class="mt-2 text-sm text-paper/50">{job.period}</p>
+                </div>
+
+                <div>
+                  <ul class="grid gap-3 text-sm leading-7 text-paper/72">
+                    {job.points.map((point) => (
+                      <li class="border-l border-accent/35 pl-4">{point}</li>
+                    ))}
+                  </ul>
+                  <div class="mt-6 flex flex-wrap gap-2">
+                    {job.tech.map((item) => (
+                      <span class="rounded-full bg-paper/10 px-3 py-1 text-xs font-bold text-paper/70">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="projects" class="bg-black/25 py-24">
+        <div class="mx-auto max-w-7xl px-5 md:px-8">
+          <div
+            class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end"
+          >
+            <div>
+              <p
+                class="text-sm font-black uppercase tracking-[0.3em] text-accent"
+              >
+                Portfolio
+              </p>
+              <h2
+                class="mt-4 font-display text-4xl uppercase leading-none tracking-[-0.06em] text-paper md:text-6xl"
+              >
+                Selected product work
+              </h2>
+            </div>
+            <p class="max-w-xl text-sm leading-7 text-paper/60">
+              Projects spanning regulated reporting, talent matching, betting
+              operations, admin workflows, and real-time product experiences.
+            </p>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-3">
+            {
+              projects.map((project) => (
+                <article class="flex min-h-80 flex-col justify-between rounded-4xl border border-white/10 bg-paper p-6 text-ink transition hover:-translate-y-1 hover:shadow-[0_24px_80px_rgba(0,0,0,0.25)]">
+                  <div>
+                    <h3 class="font-display text-2xl uppercase leading-none tracking-tighter">
+                      {project.name}
+                    </h3>
+                    <p class="mt-5 text-sm font-semibold leading-7 text-ink/65">
+                      {project.description}
+                    </p>
+                  </div>
+                  <div class="mt-8 flex flex-wrap gap-2">
+                    {project.tech.map((item) => (
+                      <span class="rounded-full border border-ink/10 px-3 py-1 text-xs font-black text-ink/70">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="skills"
+        class="mx-auto grid max-w-7xl gap-10 px-5 py-24 md:grid-cols-[0.9fr_1.1fr] md:px-8"
+      >
+        <div>
+          <p class="text-sm font-black uppercase tracking-[0.3em] text-accent">
+            Skills
+          </p>
+          <h2
+            class="mt-4 font-display text-4xl uppercase leading-none tracking-[-0.06em] text-paper md:text-6xl"
+          >
+            A toolkit shaped by shipped products.
+          </h2>
+          <div class="mt-8 grid grid-cols-2 gap-3">
+            {
+              experienceYears.map(([label, years]) => (
+                <div class="rounded-2xl border border-white/10 bg-white/[0.035] p-4">
+                  <p class="font-display text-2xl text-paper">{years}</p>
+                  <p class="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-paper/45">
+                    {label}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="grid gap-5">
+          {
+            Object.entries(skills).map(([group, items]) => (
+              <div class="rounded-4xl border border-white/10 bg-white/[0.035] p-6">
+                <h3 class="font-display text-xl uppercase text-paper">
+                  {group}
+                </h3>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {items.map((item) => (
+                    <span class="rounded-full bg-paper/10 px-3 py-2 text-sm font-bold text-paper/70">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="border-y border-white/10 bg-paper py-20 text-ink">
+        <div
+          class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8"
+        >
+          <div>
+            <p
+              class="text-sm font-black uppercase tracking-[0.3em] text-accent"
+            >
+              Education
+            </p>
+            <h2
+              class="mt-4 font-display text-4xl uppercase leading-none tracking-[-0.06em]"
+            >
+              {education.degree}
+            </h2>
+            <p class="mt-5 text-lg font-black">{education.school}</p>
+            <p class="mt-2 text-sm font-semibold text-ink/60">
+              {education.location} · {education.period}
+            </p>
+          </div>
+
+          <div>
+            <p
+              class="text-sm font-black uppercase tracking-[0.3em] text-accent"
+            >
+              Certifications
+            </p>
+            <div class="mt-5 grid gap-3">
+              {
+                certifications.map((certification) => (
+                  <p class="rounded-2xl border border-ink/10 bg-ink/[0.035] p-4 text-sm font-bold text-ink/70">
+                    {certification}
+                  </p>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>
