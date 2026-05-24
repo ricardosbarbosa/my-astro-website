@@ -2,11 +2,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #10100f;
+  --color-ink: #201915;
   --color-paper: #fff8ee;
   --color-accent: #ef6b35;
   --color-brass: #d9a441;
   --color-moss: #6f7f52;
+  --color-sand: #f5ead7;
   --font-sans: "Manrope", sans-serif;
   --font-display: "Archivo Black", sans-serif;
 }
@@ -33,8 +34,9 @@
 
   .grain {
     background-image:
-      radial-gradient(circle at 20% 20%, rgb(239 107 53 / 0.16), transparent 28rem),
-      radial-gradient(circle at 85% 10%, rgb(217 164 65 / 0.14), transparent 24rem),
-      radial-gradient(circle at 70% 85%, rgb(111 127 82 / 0.22), transparent 28rem);
+      radial-gradient(circle at 20% 20%, rgb(239 107 53 / 0.18), transparent 28rem),
+      radial-gradient(circle at 85% 10%, rgb(217 164 65 / 0.16), transparent 24rem),
+      radial-gradient(circle at 70% 85%, rgb(111 127 82 / 0.12), transparent 28rem),
+      linear-gradient(180deg, #fff8ee 0%, #f7ecd9 100%);
   }
 }

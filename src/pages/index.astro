@@ -71,11 +71,11 @@ const structuredData = {
 >
   <div id="top" class="grain relative min-h-screen overflow-hidden">
     <div
-      class="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] bg-size-[64px_64px] opacity-[0.08]"
+      class="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(#201915_1px,transparent_1px),linear-gradient(90deg,#201915_1px,transparent_1px)] bg-size-[64px_64px] opacity-[0.05]"
     >
     </div>
     <div
-      class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_center,transparent_0,rgba(16,16,15,0.86)_68%)]"
+      class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_center,transparent_0,rgba(255,248,238,0.5)_72%)]"
     >
     </div>
 
@@ -92,18 +92,18 @@ const structuredData = {
             Front-end focus · Full-stack reach
           </p>
           <h1
-            class="max-w-5xl font-display text-5xl font-black uppercase leading-[0.92] tracking-[-0.08em] text-paper sm:text-7xl lg:text-8xl"
+            class="max-w-5xl font-display text-5xl font-black uppercase leading-[0.92] tracking-[-0.08em] text-ink sm:text-7xl lg:text-8xl"
           >
             Building fast interfaces that hold up at scale.
           </h1>
-          <p class="mt-8 max-w-2xl text-lg leading-8 text-paper/70">
+          <p class="mt-8 max-w-2xl text-lg leading-8 text-ink/70">
             {profile.summary}
           </p>
 
           <div class="mt-10 flex flex-wrap items-center gap-4">
             <a
               href={`mailto:${profile.email}`}
-              class="rounded-full bg-paper px-6 py-3 text-sm font-black text-ink transition hover:-translate-y-0.5 hover:bg-accent"
+              class="rounded-full bg-ink px-6 py-3 text-sm font-black text-paper transition hover:-translate-y-0.5 hover:bg-accent"
             >
               Start a conversation
             </a>
@@ -111,7 +111,7 @@ const structuredData = {
               href={profile.source}
               target="_blank"
               rel="noreferrer"
-              class="rounded-full border border-white/15 px-6 py-3 text-sm font-black text-paper transition hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+              class="rounded-full border border-ink/15 px-6 py-3 text-sm font-black text-ink transition hover:-translate-y-0.5 hover:border-accent hover:text-accent"
             >
               Original CV
             </a>
@@ -125,16 +125,16 @@ const structuredData = {
           >
           </div>
           <div
-            class="rounded-4xl border border-white/12 bg-paper/6 p-5 shadow-2xl backdrop-blur"
+            class="rounded-4xl border border-ink/10 bg-white/70 p-5 shadow-2xl shadow-ink/10 backdrop-blur"
           >
-            <div class="rounded-3xl border border-white/10 bg-ink/70 p-6">
+            <div class="rounded-3xl border border-ink/10 bg-paper/90 p-6">
               <p
-                class="text-sm font-bold uppercase tracking-[0.22em] text-paper/45"
+                class="text-sm font-bold uppercase tracking-[0.22em] text-ink/45"
               >
                 {profile.location}
               </p>
               <h2
-                class="mt-4 font-display text-4xl uppercase leading-none text-paper"
+                class="mt-4 font-display text-4xl uppercase leading-none text-ink"
               >
                 {profile.name}
               </h2>
@@ -142,7 +142,7 @@ const structuredData = {
               <div class="mt-8 grid gap-3">
                 {
                   profile.highlights.map((highlight) => (
-                    <div class="rounded-2xl border border-white/10 bg-white/3 p-4 text-sm font-semibold leading-6 text-paper/75">
+                    <div class="rounded-2xl border border-ink/10 bg-white/80 p-4 text-sm font-semibold leading-6 text-ink/75">
                       {highlight}
                     </div>
                   ))
@@ -153,7 +153,7 @@ const structuredData = {
         </aside>
       </section>
 
-      <section class="border-y border-white/10 bg-paper text-ink">
+      <section class="border-y border-ink/10 bg-white/60 text-ink">
         <div
           class="mx-auto grid max-w-7xl gap-4 px-5 py-8 md:grid-cols-3 md:px-8"
         >
@@ -178,7 +178,7 @@ const structuredData = {
             Experience
           </p>
           <h2
-            class="font-display text-4xl uppercase leading-none tracking-[-0.06em] text-paper md:text-6xl"
+            class="font-display text-4xl uppercase leading-none tracking-[-0.06em] text-ink md:text-6xl"
           >
             Leadership across React, product delivery, and performance.
           </h2>
@@ -187,27 +187,25 @@ const structuredData = {
         <div class="grid gap-5">
           {
             experience.map((job, index) => (
-              <article class="group grid gap-6 rounded-4xl border border-white/10 bg-white/[0.035] p-6 transition hover:border-accent/50 hover:bg-white/6 md:grid-cols-[0.36fr_1fr] md:p-8">
+              <article class="group grid gap-6 rounded-4xl border border-ink/10 bg-white/70 p-6 shadow-sm shadow-ink/5 transition hover:border-accent/50 hover:bg-white md:grid-cols-[0.36fr_1fr] md:p-8">
                 <div>
-                  <p class="text-xs font-black uppercase tracking-[0.26em] text-paper/40">
+                  <p class="text-xs font-black uppercase tracking-[0.26em] text-ink/40">
                     0{index + 1}
                   </p>
-                  <h3 class="mt-4 text-2xl font-black text-paper">
-                    {job.role}
-                  </h3>
+                  <h3 class="mt-4 text-2xl font-black text-ink">{job.role}</h3>
                   <p class="mt-2 font-bold text-accent">{job.company}</p>
-                  <p class="mt-2 text-sm text-paper/50">{job.period}</p>
+                  <p class="mt-2 text-sm text-ink/50">{job.period}</p>
                 </div>
 
                 <div>
-                  <ul class="grid gap-3 text-sm leading-7 text-paper/72">
+                  <ul class="grid gap-3 text-sm leading-7 text-ink/72">
                     {job.points.map((point) => (
                       <li class="border-l border-accent/35 pl-4">{point}</li>
                     ))}
                   </ul>
                   <div class="mt-6 flex flex-wrap gap-2">
                     {job.tech.map((item) => (
-                      <span class="rounded-full bg-paper/10 px-3 py-1 text-xs font-bold text-paper/70">
+                      <span class="rounded-full bg-sand px-3 py-1 text-xs font-bold text-ink/70">
                         {item}
                       </span>
                     ))}
@@ -219,7 +217,7 @@ const structuredData = {
         </div>
       </section>
 
-      <section id="projects" class="bg-black/25 py-24">
+      <section id="projects" class="bg-sand py-24">
         <div class="mx-auto max-w-7xl px-5 md:px-8">
           <div
             class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end"
@@ -231,12 +229,12 @@ const structuredData = {
                 Portfolio
               </p>
               <h2
-                class="mt-4 font-display text-4xl uppercase leading-none tracking-[-0.06em] text-paper md:text-6xl"
+                class="mt-4 font-display text-4xl uppercase leading-none tracking-[-0.06em] text-ink md:text-6xl"
               >
                 Selected product work
               </h2>
             </div>
-            <p class="max-w-xl text-sm leading-7 text-paper/60">
+            <p class="max-w-xl text-sm leading-7 text-ink/60">
               Projects spanning regulated reporting, talent matching, betting
               operations, admin workflows, and real-time product experiences.
             </p>
@@ -245,7 +243,7 @@ const structuredData = {
           <div class="grid gap-5 md:grid-cols-3">
             {
               projects.map((project) => (
-                <article class="flex min-h-80 flex-col justify-between rounded-4xl border border-white/10 bg-paper p-6 text-ink transition hover:-translate-y-1 hover:shadow-[0_24px_80px_rgba(0,0,0,0.25)]">
+                <article class="flex min-h-80 flex-col justify-between rounded-4xl border border-ink/10 bg-white p-6 text-ink transition hover:-translate-y-1 hover:shadow-[0_24px_80px_rgba(32,25,21,0.12)]">
                   <div>
                     <h3 class="font-display text-2xl uppercase leading-none tracking-tighter">
                       {project.name}
@@ -277,16 +275,16 @@ const structuredData = {
             Skills
           </p>
           <h2
-            class="mt-4 font-display text-4xl uppercase leading-none tracking-[-0.06em] text-paper md:text-6xl"
+            class="mt-4 font-display text-4xl uppercase leading-none tracking-[-0.06em] text-ink md:text-6xl"
           >
             A toolkit shaped by shipped products.
           </h2>
           <div class="mt-8 grid grid-cols-2 gap-3">
             {
               experienceYears.map(([label, years]) => (
-                <div class="rounded-2xl border border-white/10 bg-white/[0.035] p-4">
-                  <p class="font-display text-2xl text-paper">{years}</p>
-                  <p class="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-paper/45">
+                <div class="rounded-2xl border border-ink/10 bg-white/70 p-4">
+                  <p class="font-display text-2xl text-ink">{years}</p>
+                  <p class="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-ink/45">
                     {label}
                   </p>
                 </div>
@@ -298,13 +296,11 @@ const structuredData = {
         <div class="grid gap-5">
           {
             Object.entries(skills).map(([group, items]) => (
-              <div class="rounded-4xl border border-white/10 bg-white/[0.035] p-6">
-                <h3 class="font-display text-xl uppercase text-paper">
-                  {group}
-                </h3>
+              <div class="rounded-4xl border border-ink/10 bg-white/70 p-6 shadow-sm shadow-ink/5">
+                <h3 class="font-display text-xl uppercase text-ink">{group}</h3>
                 <div class="mt-5 flex flex-wrap gap-2">
                   {items.map((item) => (
-                    <span class="rounded-full bg-paper/10 px-3 py-2 text-sm font-bold text-paper/70">
+                    <span class="rounded-full bg-sand px-3 py-2 text-sm font-bold text-ink/70">
                       {item}
                     </span>
                   ))}
@@ -315,7 +311,7 @@ const structuredData = {
         </div>
       </section>
 
-      <section class="border-y border-white/10 bg-paper py-20 text-ink">
+      <section class="border-y border-ink/10 bg-white/70 py-20 text-ink">
         <div
           class="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-[0.9fr_1.1fr] md:px-8"
         >
